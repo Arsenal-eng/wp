@@ -630,16 +630,16 @@ button,.engine-demo-controls button{touch-action:manipulation}
   <div class="engine-deep">
     <article class="engine-section">
       <h4>1. Что именно оценивает Weytzeug</h4>
-      <p>Weytzeug использует классическую оценочную функцию: он не просто считает фигуры, а складывает материальные, позиционные и тактические факторы. Внутренний результат выражается в сантипешках: 100 единиц ≈ одна пешка .</p>
+      <p>Weytzeug оценивает материал, положение фигур и тактические угрозы. 100 сантипешек ≈ одна пешка.</p>
       <div class="engine-grid">
-        <div class="engine-metric"><b>Материал</b><div class="engine-number">100 · 320 · 335 · 500 · 900</div><p>Пешка, конь, слон, ладья и ферзь. Король не имеет обычной цены: его потеря означает мат.</p></div>
-        <div class="engine-metric"><b>Центр и пешки</b><p>Пешки на центральных полях получают бонус. Поддержанная центральная пешка, которую атакуют, ценнее неподдержанной. Две центральные пешки тоже дают небольшой бонус.</p></div>
-        <div class="engine-metric"><b>Развитие фигур</b><p>Развитые кони и слоны получают бонус. Конь на краю доски в дебюте штрафуется. Развитая фигура особенно полезна, если помогает защищать атакованную центральную пешку.</p></div>
-        <div class="engine-metric"><b>Мобильность и форпосты</b><p>Учитываются не все геометрически доступные поля, а безопасные маршруты фигур. Конь на устойчивом форпосте, защищённый пешкой и не прогоняемый пешками соперника, получает дополнительную ценность.</p></div>
-        <div class="engine-metric"><b>Структура пешек</b><p>Движок замечает сдвоенные и изолированные пешки, разорванные пешечные островки и связанные пешечные цепи. Слабости штрафуются, взаимная поддержка поощряется.</p></div>
-        <div class="engine-metric"><b>Слоны и ладьи</b><p>Учитываются пара слонов, открытые диагонали, активность слонов, открытые и полуоткрытые вертикали для ладей, ладьи на седьмой горизонтали и взаимодействие ладей.</p></div>
-        <div class="engine-metric"><b>Безопасность короля</b><p>Оцениваются легальные атаки и защиты фигур, перегруженные защитники, пешечное укрытие, открытые линии подхода и давление на зону вокруг короля.</p></div>
-        <div class="engine-metric"><b>Проходные пешки и эндшпиль</b><p>Чем ближе проходная пешка к превращению, тем выше её ценность. В эндшпиле важны активность короля, оппозиция, поддержка пешки, пешечное большинство и блокада.</p></div>
+        <div class="engine-metric"><b>Материал</b><div class="engine-number">100 · 320 · 335 · 500 · 900</div><p>Пешка, конь, слон, ладья и ферзь. Потеря короля означает мат.</p></div>
+        <div class="engine-metric"><b>Центр и пешки</b><p>Бонус получают центральные и защищённые пешки.</p></div>
+        <div class="engine-metric"><b>Развитие фигур</b><p>Поощряются развитые кони и слоны; конь на краю доски в дебюте получает штраф.</p></div>
+        <div class="engine-metric"><b>Мобильность и форпосты</b><p>Учитываются безопасные маршруты и защищённые форпосты, которые нельзя прогнать пешками.</p></div>
+        <div class="engine-metric"><b>Структура пешек</b><p>Оцениваются сдвоенные и изолированные пешки, пешечные островки и цепи.</p></div>
+        <div class="engine-metric"><b>Слоны и ладьи</b><p>Учитываются пара слонов, открытые диагонали и вертикали, активность ладей и контроль седьмой горизонтали.</p></div>
+        <div class="engine-metric"><b>Безопасность короля</b><p>Оцениваются атаки и защиты, перегруженные защитники, пешечное укрытие и открытые линии к королю.</p></div>
+        <div class="engine-metric"><b>Проходные пешки и эндшпиль</b><p>Важны продвижение проходных пешек, активность короля, оппозиция, большинство и блокада.</p></div>
       </div>
       
     </article>
@@ -647,11 +647,11 @@ button,.engine-demo-controls button{touch-action:manipulation}
     <article class="engine-section">
       <h4>2. Как движок находит лучший ход</h4>
       <div class="engine-steps">
-        <div class="engine-step"><b>① Генерация</b><small>Создаёт все легальные ходы и отбрасывает те, которые оставляют своего короля под шахом.</small></div>
-        <div class="engine-step"><b>② Предварительный порядок</b><small>Сначала рассматривает наиболее перспективные варианты: найденный ранее ход, сильные взятия, шахи и тактические угрозы.</small></div>
-        <div class="engine-step"><b>③ Поиск</b><small>Перебирает ответы обеих сторон методом альфа-бета. Заведомо худшие ветви можно отсечь, не просчитывая до конца.</small></div>
-        <div class="engine-step"><b>④ Проверка тактики</b><small>В конце обычной глубины включается quiescence search: движок продолжает считать важные взятия и форсированные угрозы, чтобы не остановиться посреди размена.</small></div>
-        <div class="engine-step"><b>⑤ Сравнение</b><small>Оценивает конечные позиции, учитывает мат, пат, повторения и ничейные правила, затем сравнивает варианты.</small></div>
+        <div class="engine-step"><b>① Генерация</b><small>Генерирует легальные ходы, не оставляющие короля под шахом.</small></div>
+        <div class="engine-step"><b>② Предварительный порядок</b><small>Сначала проверяет найденный ранее ход, взятия, шахи и угрозы.</small></div>
+        <div class="engine-step"><b>③ Поиск</b><small>Ищет ответы обеих сторон и отсекает заведомо худшие ветви.</small></div>
+        <div class="engine-step"><b>④ Проверка тактики</b><small>Quiescence search продолжает расчёт взятий и угроз, чтобы не остановиться посреди размена.</small></div>
+        <div class="engine-step"><b>⑤ Сравнение</b><small>Оценивает позиции с учётом мата, пата и правил ничьей.</small></div>
         <div class="engine-step"><b>⑥ Углубление</b><small>Повторяет поиск на глубинах 1, 2, 3 и далее, уточняя лучший ход.</small></div>
         
       </div>
@@ -661,7 +661,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
 
     <article class="engine-section">
       <h4>3. За что ход получает приоритет</h4>
-      <p>Здесь важно различать две вещи: <b>оценку позиции</b> и <b>порядок проверки ходов</b>. Приоритет сортировки помогает движку быстрее найти хорошие ветви. Его внутренние баллы не равны сантипешкам и не прибавляются напрямую к итоговой оценке партии.</p>
+      <p>Порядок проверки помогает быстрее находить сильные варианты. Его баллы не прибавляются к итоговой оценке позиции.</p>
       <table class="engine-table">
         <thead><tr><th>Приоритет</th><th>Что учитывается</th><th>Зачем</th></tr></thead>
         <tbody>
@@ -727,39 +727,39 @@ button,.engine-demo-controls button{touch-action:manipulation}
 
     <article class="engine-section">
       <h4>7. Семь примеров: как Weytzeug «думает» на практике</h4>
-      <p>Теория становится понятнее, когда видно, что именно меняется на доске. Ниже — короткие учебные ситуации.</p>
+      
       <div class="engine-example-grid">
         <div class="engine-example">
           <span class="example-tag">Материал</span>
           <h5>1. Почему ферзь дороже ладьи</h5>
-          <p>В оценочной функции Weytzeug фигуры имеют такие значения:</p>
+          <p>Материальные значения фигур:</p>
           <div class="calculation">900 − 500 = +400</div>
-          <p>Если сторона выигрывает ферзя за ладью, материальный баланс меняется примерно на 400 сантипешек, то есть на четыре пешки. Но движок ещё проверит, не получает ли соперник матовую атаку или решающую компенсацию.</p>
-          <div class="branch good">Вывод: выиграть ферзя за ладью обычно очень выгодно, но одной арифметики недостаточно.</div>
+          <p>Ферзь за ладью даёт около +400 сантипешек. Поиск всё равно проверяет возможную компенсацию.</p>
+          
 <div class="engine-board-demo" data-demo="1"><h6>1. Материальный баланс</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Центр и развитие</span>
           <h5>2. Почему 3.Bc4 — не просто красивый ход</h5>
           <span class="sequence">1.e4 e5 2.Nf3 Nc6 3.Bc4</span>
-          <p>Белые развили коня и слона, борются за центр и направили слона на слабое поле f7. Ход одновременно помогает развитию и создаёт конкретную угрозу.</p>
-          <ul><li>пешка e4 занимает центр;</li><li>конь f3 давит на e5;</li><li>слон c4 смотрит на f7;</li><li>белые готовятся к рокировке.</li></ul>
-          <p>Поэтому оценка учитывает не только число фигур, но и то, насколько слаженно они работают.</p>
+          <p>Белые развили коня и слона, контролируют центр и нацелились на слабое поле f7.</p>
+          
+          
 <div class="engine-board-demo" data-demo="2"><h6>2. Итальянская партия</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Форпост и мобильность</span>
-          <h5>3. Когда конь на d5 становится сильным</h5>
+          <h5>3. Когда конь на d4 становится сильным</h5>
           <span class="sequence">Белый конь: c3 → d4 · белая пешка: e4</span>
-          <p>Конь переходит с c3 на d4. Пешка e4 сохраняет контроль над центром, а конь занимает активное центральное поле.</p>
-          <p>На d5 конь контролирует важные поля и остаётся активным, хотя материал не изменился.</p>
-          <div class="branch good">Материал не изменился, но одна фигура стала заметно активнее.</div>
+          <p>Конь c3 переходит на d4, усиливая контроль над центром.</p>
+          <p>На d4 конь контролирует центральные поля, не меняя материальный баланс.</p>
+          
 <div class="engine-board-demo" data-demo="3"><h6>3. Конь на форпосте</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Тактика · вилка</span>
           <h5>4. Как один ход нападает сразу на две цели</h5>
           <span class="sequence">Итальянская партия: 4.Ng5 h6?? 5.Nxf7!</span>
-          <p>В этой позиции белый конь с g5 прыгает на f7. Оттуда он одновременно нападает на ферзя d8 и ладью h8. Слон c4 защищает коня на f7, поэтому чёрный король не может просто взять его.</p>
-          <p>Если чёрные спасают ферзя, белые могут забрать ладью. Это пример двойного нападения, а не случайного «прыжка конём».</p>
-          <div class="branch bad">Ошибка: 4...h6?? прогоняет коня, но позволяет тактическую вилку.</div>
+          <p>Ход Nxf7 нападает на ферзя d8 и ладью h8. Коня защищает слон c4.</p>
+          
+          
           <p><small>Позиция после 4...h6: FEN <code>r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R</code>.</small></p>
 <div class="engine-board-demo" data-demo="4"><h6>4. Тактическая вилка</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
@@ -768,20 +768,20 @@ button,.engine-demo-controls button{touch-action:manipulation}
           <p>Представим, что белые уже нашли ход A с результатом <b>+0,8</b>. Затем проверяется ход B. Чёрные находят ответ, после которого белым остаётся только <b>+0,2</b>.</p>
           <div class="branch good"><b>Ход A:</b> лучший найденный результат для белых — +0,8.</div>
           <div class="branch bad"><b>Ход B:</b> чёрные уже нашли ответ, ограничивающий результат белых уровнем +0,2 или хуже.</div>
-          <p>Белые не выберут B вместо A. Поэтому оставшиеся ответы внутри этой ветви можно отсечь. Так альфа-бета экономит время, не меняя итог выбора при корректных границах поиска.</p>
+          <p>Ветвь B можно отсечь: она уже не улучшит найденный результат. Так альфа-бета экономит время.</p>
 <div class="engine-board-demo" data-demo="5"><h6>5. Отсечение ветви (alpha-beta)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Quiescence search · поиск до спокойной позиции</span>
           <h5>6. Почему нельзя остановиться посреди размена</h5>
           <p>Чёрная пешка d5 защищена слоном c6. Если белые играют exd5, слон может ответить Bxd5 и вернуть пешку.</p>
           <div class="branch">Если обычный поиск остановится сразу после exd5, он увидит временное +1 пешку и ошибочно сочтёт, что белые выиграли материал.</div>
-          <p>Quiescence search продолжает считать важные тактические взятия, пока позиция не станет достаточно спокойной для статической оценки. Здесь он должен увидеть ответ Bxd5.</p>
-          <div class="branch good">Идея: оценивать не промежуточный кадр размена, а его тактическое завершение.</div>
+          <p>Quiescence search продолжает расчёт и находит ответ Bxd5.</p>
+          
 <div class="engine-board-demo" data-demo="6"><h6>6. Размен и quiescence (поиск до спокойной позиции)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Контрольный тест · тактика</span>
           <h5>7. Учебная позиция: проверяем поиск вилки</h5>
-          <p>Это контрольная задача: после Nd5+ конь шахует короля e7 и одновременно атакует ладью c7. Поиск должен увидеть обе угрозы.</p>
+          <p>После Nd5+ конь шахует короля e7 и атакует ладью c7. Поиск должен увидеть обе угрозы.</p>
           
           
 <div class="engine-board-demo" data-demo="7"><h6>7. Учебная позиция: проверка вилки</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
@@ -791,13 +791,13 @@ button,.engine-demo-controls button{touch-action:manipulation}
       
   <div class="concept-heading">
     <div><div class="kicker">Шахматная база</div><h3>Шахматные понятия и игровые стили</h3></div>
-    <p>Каждый пример можно переключить между исходной позицией и ключевым моментом. Нажми на клетку, чтобы увидеть её координату и фигуру.</p>
+    <p>Переключай позиции на досках; нажатие на клетку показывает её координату.</p>
   </div>
   <div class="concept-grid">
     <article class="concept-card" data-concept="fork">
       <div class="concept-card-top"><span class="concept-number">01</span><span class="concept-kind">Тактика</span></div>
       <h4>Вилка</h4>
-      <p>Одна фигура одновременно атакует две или более цели. Сопернику часто приходится спасать только одну из них. Особенно часто вилки ставят кони.</p>
+      <p>Одна фигура атакует сразу несколько целей. Часто вилку ставит конь.</p>
       <div class="concept-board" data-before="8/2r1k3/8/8/8/2N5/8/4K3" data-after="8/2r1k3/8/3N4/8/8/8/4K3" data-before-label="До: конь на c3" data-after-label="После Nd5+ — шах и нападение на ладью"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До хода</button><button type="button" class="concept-state" data-state="after">После Nd5+</button></div>
       <div class="concept-explain">Конь переходит с c3 на d5 с шахом королю e7 и одновременно нападает на ладью c7. Чёрным приходится спасать короля, после чего белые могут забрать ладью.</div>
@@ -807,7 +807,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
     <article class="concept-card" data-concept="pin">
       <div class="concept-card-top"><span class="concept-number">02</span><span class="concept-kind">Тактика</span></div>
       <h4>Связка</h4>
-      <p>Фигура не может или не должна отходить, потому что за ней стоит более ценная цель. При абсолютной связке отход запрещён правилами: он откроет шах королю.</p>
+      <p>Фигура связана с более ценной целью. При абсолютной связке её отход откроет шах королю и запрещён.</p>
       <div class="concept-board" data-before="4k3/8/2n5/8/2B5/8/8/4K3" data-after="4k3/8/2n5/1B6/8/8/8/4K3" data-before-label="До: слон на c4" data-after-label="После Bb5 — связка коня"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До хода</button><button type="button" class="concept-state" data-state="after">После Bb5</button></div>
       <div class="concept-explain">Слон b5 прижимает коня c6 к королю e8. Если конь уйдёт, слон откроет линию на короля и объявит шах.</div>
@@ -817,7 +817,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
     <article class="concept-card" data-concept="discovered">
       <div class="concept-card-top"><span class="concept-number">03</span><span class="concept-kind">Тактика</span></div>
       <h4>Вскрытый шах</h4>
-      <p>Шах объявляет одна фигура, когда другая уходит с её линии атаки. Уходящая фигура при этом может создать ещё одну угрозу.</p>
+      <p>Фигура освобождает линию атаки другой фигуры, и та объявляет шах.</p>
       <div class="concept-board" data-before="4k3/8/8/8/8/8/4B3/4R1K1" data-after="4k3/8/8/8/6B1/8/8/4R1K1" data-before-label="До: слон закрывает ладью" data-after-label="После Bg4 — ладья открыла шах"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До хода</button><button type="button" class="concept-state" data-state="after">После Bg4</button></div>
       <div class="concept-explain">Слон уходит с e2 на g4, освобождая вертикаль e1–e8. Ладья e1 теперь шахует короля e8. Это вскрытый шах.</div>
@@ -827,7 +827,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
     <article class="concept-card" data-concept="gambit">
       <div class="concept-card-top"><span class="concept-number">04</span><span class="concept-kind">Дебют</span></div>
       <h4>Гамбит</h4>
-      <p>Добровольная отдача материала, чаще пешки, ради других преимуществ: быстрого развития, контроля центра, открытых линий или атаки. Гамбит не обязательно объективно выгоден.</p>
+      <p>Жертва материала ради развития, центра, открытых линий или атаки. Гамбит не всегда объективно выгоден.</p>
       <div class="concept-board" data-before="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR" data-after="rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR" data-before-label="Королевский гамбит: 2.f4" data-after-label="2...exf4 — чёрные приняли пешку"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До принятия</button><button type="button" class="concept-state" data-state="after">После exf4</button></div>
       <div class="concept-explain">Белые предлагают пешку f4 в Королевском гамбите. Если чёрные берут её, белые рассчитывают получить развитие и активную игру в центре и на королевском фланге.</div>
@@ -837,7 +837,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
     <article class="concept-card" data-concept="closed">
       <div class="concept-card-top"><span class="concept-number">05</span><span class="concept-kind">Тип позиции</span></div>
       <h4>Закрытая позиция</h4>
-      <p>Центр заблокирован пешками, открытых линий мало. Фигурам сложнее быстро проникнуть к королю соперника, поэтому важны манёвры, перегруппировка и пешечные прорывы.</p>
+      <p>Пешечный центр закрыт. Важны манёвры, перегруппировка и пешечные прорывы.</p>
       <div class="concept-board" data-before="r1b1k1nr/1pq2ppp/p1n1p3/2ppP3/3P4/2PB4/P1P2PPP/R1BQK1NR" data-after="r2qkbnr/pp1b1ppp/2n1p3/3pP3/2pP4/P1P2N2/1P3PPP/RNBQKB1R" data-before-label="Французская защита: закрытый центр" data-after-label="Французская структура после ...c4"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Французская структура</button><button type="button" class="concept-state" data-state="after">После ...c4</button></div>
       <div class="concept-explain">Это реальные пешечные структуры Французской защиты: белая цепь d4–e5 упирается в чёрную цепь c5–d5–e6. В варианте с ...c4 центр закрывается ещё сильнее, поэтому стороны обычно готовят фланговые пешечные прорывы и маневрируют фигурами.</div>
@@ -848,7 +848,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
     <article class="concept-card" data-concept="open">
       <div class="concept-card-top"><span class="concept-number">06</span><span class="concept-kind">Тип позиции</span></div>
       <h4>Открытая позиция</h4>
-      <p>На доске много свободных линий и диагоналей, часто после размена центральных пешек. Ладьи, слоны и ферзи получают простор для дальних атак.</p>
+      <p>Открытые линии и диагонали дают ладьям, слонам и ферзям простор для атаки.</p>
       <div class="concept-board" data-before="rnbqkb1r/ppp2ppp/3p1n2/8/3QP3/5N2/PPP2PPP/RNB1KB1R" data-after="rnbk1b1r/ppp2ppp/5n2/4N3/8/8/PPP2PPP/RNB1KB1R" data-before-label="До размена центральных пешек" data-after-label="После размена: открытый центр"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Закрытая линия</button><button type="button" class="concept-state" data-state="after">Открытая линия</button></div>
       <div class="concept-explain">В примере из учебного материала белые начинают с e5, чёрные отвечают ...dxe5, затем следует размен ферзей и Nxe5. Центральные пешки исчезают: линии d и e открыты, а фигуры получают свободные маршруты к центру.</div>
@@ -876,7 +876,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
    <article class="tactic-card" data-demo="vienna">
     <span class="tactic-sticker brilliant">!! · Жертва слона и выигрыш ферзя</span>
     <h4>Венская партия · Giraffe Attack</h4>
-    <p><b>Позиция после 5...Bxf2+!</b> Чёрные жертвуют слона с шахом. Белым нельзя автоматически забирать его: король должен уйти от шаха, не подставляя ферзя.</p>
+    <p>После 5...Bxf2+ белым нужно уйти от шаха и не подставить ферзя.</p>
     <div class="tactic-board playable-tactic-board" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1bPP/R1B1KBNR" aria-label="Позиция после 5...Bxf2+ в атаке Жирафа"></div>
     <div class="tactic-choices">
      <button type="button" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1bPP/R1BK1BNR" data-grade="! Лучший ответ" data-score="Белые сохраняют лучшие шансы" data-class="best" data-note="6.Kd1! Белые не принимают слона. Король уходит с e1, а ферзь остаётся на h6. В классическом разборе Эрика Шиллера приводится продолжение 6...Rg6 7.Qh3 d5: чёрные сохраняют активную игру, но не выигрывают ферзя тактически.">6.Kd1!</button>
@@ -889,7 +889,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
    <article class="tactic-card" data-demo="scholars-mate">
     <span class="tactic-sticker bad">?? · Зевок мата</span>
     <h4>Детский мат · 4.Qxf7#</h4>
-    <p><b>Ферзь и слон атакуют слабое поле f7.</b> После 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? чёрные не заметили угрозу: ферзь берёт пешку f7 под защитой слона и ставит мат.</p>
+    <p>После 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? следует мат: 4.Qxf7#.</p>
     <div class="tactic-board playable-tactic-board" data-position="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1KBNR" aria-label="Позиция перед детским матом"></div>
     <div class="tactic-choices">
      <button type="button" data-position="r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1KBNR" data-grade="?? · Мат в один ход" data-score="Белые выигрывают партию" data-class="bad" data-note="4.Qxf7# — детский мат. Белый ферзь берёт пешку f7, а слон c4 защищает ферзя. Король e8 не может взять ферзя, поскольку поле f7 защищено слоном; пути отхода перекрыты собственными фигурами. Чёрные могли предотвратить мат раньше, например 3...g6 или 3...Qe7.">4.Qxf7#</button>
@@ -901,7 +901,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
    <article class="tactic-card" data-demo="queen-blunder">
     <span class="tactic-sticker bad">?? · Зевок ферзя</span>
     <h4>Ферзь под слоном · Qd3??</h4>
-    <p><b>Ферзь встал на диагональ слона.</b> Белые сыграли Qd3??, не заметив, что чёрный слон g6 уже контролирует поле d3.</p>
+    <p>После Qd3?? ферзь попадает под удар слона g6.</p>
     <div class="tactic-board playable-tactic-board" data-position="6k1/8/6b1/8/8/3Q4/8/6K1" aria-label="Ферзь белых под ударом слона на g6"></div>
     <div class="tactic-choices">
      <button type="button" data-position="6k1/8/8/8/8/3b4/8/6K1" data-grade="?? · Ферзь теряется" data-score="Чёрные выигрывают ферзя" data-class="bad" data-note="Bxd3! Слон проходит по диагонали g6–f5–e4–d3 и забирает ферзя. Белые не могут ответить взятием: король g1 слишком далеко, а на доске нет фигуры, которая могла бы немедленно отбить слона.">Bxd3!</button>
@@ -1044,18 +1044,18 @@ button,.engine-demo-controls button{touch-action:manipulation}
       <div class="benchmark-row"><span>Обычный</span><div class="benchmark-track"><i style="width:73.1%"></i></div><b>11 975</b></div>
       <div class="benchmark-row"><span>Быстрый</span><div class="benchmark-track"><i style="width:100%"></i></div><b>16 387</b></div>
     </div>
-    <small>Быстрый режим показал примерно на 36,8% больше узлов в секунду. Оба прогона: 8 одинаковых позиций, глубина 4.</small>
+    <small>На 36,8% быстрее обычного режима; 8 одинаковых позиций, глубина 4.</small>
   </div>
   <div class="chart-note human-engine">
     <h3>Человек и шахматный движок: два разных способа думать</h3>
-    <p>Человек обычно распознаёт знакомые схемы, выбирает несколько перспективных ходов и глубже просчитывает самые важные варианты.</p>
+    <p>Человек опирается на опыт и выбор кандидатов; движок перебирает варианты поиском.</p>
     
-    <p class="comparison-foot"><strong>Важно:</strong> NPS человека нельзя честно записать как «0» и сравнить с движком. Это разные способы решения задачи. NPS показывает скорость машинного перебора, а не силу игры сам по себе.</p>
+    <p class="comparison-foot">NPS измеряет скорость машинного перебора, а не силу игры.</p>
   </div>
   
   <div class="chart-gallery">
     <h3>Матчи и обучение: статистика за всю историю</h3>
-    <p class="chart-foot">Каждая точка — отдельная календарная дата с 11 по 27 декабря 2026 года. На оси подписаны все 17 дней. Значение — накопительный итог на конец соответствующего дня; до начала сбора данных — 0.</p>
+    <p class="chart-foot">Динамика накопительных показателей по дням, 11–27 декабря 2026 года.</p>
     <div class="chart-grid">
       <article class="chart-panel">
         <b>WGE vs Stockfish 19 · средняя длина партии</b>
