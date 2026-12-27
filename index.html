@@ -641,7 +641,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
         <div class="engine-metric"><b>Безопасность короля</b><p>Оцениваются легальные атаки и защиты фигур, перегруженные защитники, пешечное укрытие, открытые линии подхода и давление на зону вокруг короля.</p></div>
         <div class="engine-metric"><b>Проходные пешки и эндшпиль</b><p>Чем ближе проходная пешка к превращению, тем выше её ценность. В эндшпиле важны активность короля, оппозиция, поддержка пешки, пешечное большинство и блокада.</p></div>
       </div>
-      <div class="engine-note"><b>Примеры реальных бонусов из кода:</b> центральная пешка на ключевом поле получает +36; развитый конь или слон получает позиционный бонус; поддержанный коневой форпост ценится выше; проходная пешка получает возрастающий бонус вплоть до 75 пунктов до дополнительных эндшпильных поправок. Это не фиксированная таблица «за каждый хороший ход»: итог зависит от всей позиции и стадии партии.</div>
+      
     </article>
 
     <article class="engine-section">
@@ -652,9 +652,9 @@ button,.engine-demo-controls button{touch-action:manipulation}
         <div class="engine-step"><b>③ Поиск</b><small>Перебирает ответы обеих сторон методом альфа-бета. Заведомо худшие ветви можно отсечь, не просчитывая до конца.</small></div>
         <div class="engine-step"><b>④ Проверка тактики</b><small>В конце обычной глубины включается quiescence search: движок продолжает считать важные взятия и форсированные угрозы, чтобы не остановиться посреди размена.</small></div>
         <div class="engine-step"><b>⑤ Сравнение</b><small>Оценивает конечные позиции, учитывает мат, пат, повторения и ничейные правила, затем сравнивает варианты.</small></div>
-        <div class="engine-step"><b>⑥ Углубление</b><small>Повторяет поиск на глубинах 1, 2, 3… Использует предыдущий результат для более удачного порядка ходов на следующем проходе.</small></div>
+        
       </div>
-      <p>Чтобы не считать одну и ту же позицию снова и снова, используется таблица транспозиций.</p>
+      
       <details><summary>Почему порядок ходов так важен</summary><p>Альфа-бета эффективнее, когда сильные кандидаты проверяются раньше.</p></details>
     </article>
 
@@ -698,7 +698,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
         <div class="engine-metric"><b>Адаптация к истории партии — есть</b><p>Движок анализирует последние ходы, распознаёт повторные перемещения лёгких фигур и штрафует бессмысленный возврат коня или слона на прежнее поле в дебюте.</p></div>
         <div class="engine-metric"><b>Адаптация к стилю человека — пока ограничена</b><p>Он реагирует на конкретные угрозы и решения игрока на доске, но пока не строит надёжный персональный профиль: например, «этот соперник часто оставляет ферзя под вилкой».</p></div>
       </div>
-      <div class="engine-note"><b>Честное разграничение:</b> реакция на позицию и историю ходов уже реализована. Автоматическое подстраивание под привычки конкретного пользователя — отдельная будущая функция, а не готовая возможность текущей версии.</div>
+      
     </article>
 
     <article class="engine-section">
@@ -715,10 +715,10 @@ button,.engine-demo-controls button{touch-action:manipulation}
       <div class="engine-grid">
         <div class="engine-metric"><b>Что можно менять</b><p><span class="engine-badge">План миттельшпиля</span><span class="engine-badge">Структура пешек</span><span class="engine-badge">Активность фигур</span><span class="engine-badge">Тактическая безопасность</span><span class="engine-badge">Укрытие короля</span>Коэффициенты ограничены диапазоном 0,65–1,35.</p></div>
         <div class="engine-metric"><b>Как не испортить движок</b><p>Новый кандидат не становится главным автоматически. Он проходит парные партии, статистическую проверку SPRT и регрессионные тесты. Если доказательств улучшения нет, чемпион остаётся прежним.</p></div>
-        <div class="engine-metric"><b>Что происходит с ошибками</b><p>Позиции с ошибками превращаются в учебные примеры. Они могут пополнить тактические упражнения и помочь системе чаще проверять уязвимые мотивы в следующих тестах.</p></div>
+        
       </div>
-      <div class="engine-note"><b>Срез Learning Core на 27 декабря 2026 года:</b> 7 092 записанные позиции; 5 438 позиций в накопительном показателе проверки; 1 000 проверок с учителем Stockfish 19; 162 позиции с отмеченными ошибками; сформировано 200 тактических упражнений. Среди частых мотивов ошибок: вилки, форсированные шахи и отвлечение защитников.</div>
-      <div class="engine-note"><b>Последний турнир кандидата:</b> 40 партий против текущего чемпиона — 13 побед, 7 ничьих и 20 поражений. Статистический тест пока выдал «продолжить», а не «принять». Поэтому кандидат с изменённым коэффициентом тактической безопасности 0,96 не заменил чемпиона: действующие параметры остаются равны 1,00.</div>
+      
+      
       <details><summary>Почему это называется самообучением, но не нейросетью</summary><p>Weytzeug остаётся самостоятельным классическим шахматным движком с вручную заданной оценочной функцией. Learning Core анализирует опыт и подбирает коэффициенты этой функции через кандидатов и турниры.</p></details>
     </article>
   </div>
@@ -735,7 +735,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
           <div class="calculation">900 − 500 = +400</div>
           <p>Если сторона выигрывает ферзя за ладью, материальный баланс меняется примерно на 400 сантипешек, то есть на четыре пешки. Но движок ещё проверит, не получает ли соперник матовую атаку или решающую компенсацию.</p>
           <div class="branch good">Вывод: выиграть ферзя за ладью обычно очень выгодно, но одной арифметики недостаточно.</div>
-        </div>
+<div class="engine-board-demo" data-demo="1"><h6>1. Материальный баланс</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Центр и развитие</span>
           <h5>2. Почему 3.Bc4 — не просто красивый ход</h5>
@@ -743,15 +743,15 @@ button,.engine-demo-controls button{touch-action:manipulation}
           <p>Белые развили коня и слона, борются за центр и направили слона на слабое поле f7. Ход одновременно помогает развитию и создаёт конкретную угрозу.</p>
           <ul><li>пешка e4 занимает центр;</li><li>конь f3 давит на e5;</li><li>слон c4 смотрит на f7;</li><li>белые готовятся к рокировке.</li></ul>
           <p>Поэтому оценка учитывает не только число фигур, но и то, насколько слаженно они работают.</p>
-        </div>
+<div class="engine-board-demo" data-demo="2"><h6>2. Итальянская партия</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Форпост и мобильность</span>
           <h5>3. Когда конь на d5 становится сильным</h5>
-          <span class="sequence">Белый конь: c3 → d5 · белая пешка: e4</span>
-          <p>Конь начинает на c3 и переходит на d5. Пешка e4 поддерживает его. Если у соперника больше нет пешек, способных прогнать коня с этого поля, d5 становится устойчивым форпостом.</p>
-          <p>С d5 конь контролирует важные поля, атакует фигуры и не может быть легко вытеснен пешками. Это позиционная ценность, даже если материал у сторон одинаковый.</p>
+          <span class="sequence">Белый конь: c1 → d3 → f4 → d5 · белая пешка: e4</span>
+          <p>Конь проходит с c1 через d3 и f4 на d5. Пешка e4 поддерживает его. Если соперник не может прогнать коня пешкой, d5 становится устойчивым форпостом.</p>
+          <p>На d5 конь контролирует важные поля и остаётся активным, хотя материал не изменился.</p>
           <div class="branch good">Материал не изменился, но одна фигура стала заметно активнее.</div>
-        </div>
+<div class="engine-board-demo" data-demo="3"><h6>3. Конь на форпосте</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Тактика · вилка</span>
           <h5>4. Как один ход нападает сразу на две цели</h5>
@@ -760,7 +760,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
           <p>Если чёрные спасают ферзя, белые могут забрать ладью. Это пример двойного нападения, а не случайного «прыжка конём».</p>
           <div class="branch bad">Ошибка: 4...h6?? прогоняет коня, но позволяет тактическую вилку.</div>
           <p><small>Позиция после 4...h6: FEN <code>r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R</code>.</small></p>
-        </div>
+<div class="engine-board-demo" data-demo="4"><h6>4. Тактическая вилка</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Альфа-бета-поиск</span>
           <h5>5. Зачем считать не все ветви до конца</h5>
@@ -768,7 +768,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
           <div class="branch good"><b>Ход A:</b> лучший найденный результат для белых — +0,8.</div>
           <div class="branch bad"><b>Ход B:</b> чёрные уже нашли ответ, ограничивающий результат белых уровнем +0,2 или хуже.</div>
           <p>Белые не выберут B вместо A. Поэтому оставшиеся ответы внутри этой ветви можно отсечь. Так альфа-бета экономит время, не меняя итог выбора при корректных границах поиска.</p>
-        </div>
+<div class="engine-board-demo" data-demo="5"><h6>5. Отсечение ветви (alpha-beta)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Quiescence search · поиск до спокойной позиции</span>
           <h5>6. Почему нельзя остановиться посреди размена</h5>
@@ -776,29 +776,18 @@ button,.engine-demo-controls button{touch-action:manipulation}
           <div class="branch">Если обычный поиск остановится сразу после exd5, он увидит временное +1 пешку и ошибочно сочтёт, что белые выиграли материал.</div>
           <p>Quiescence search продолжает считать важные тактические взятия, пока позиция не станет достаточно спокойной для статической оценки. Здесь он должен увидеть ответ Bxd5.</p>
           <div class="branch good">Идея: оценивать не промежуточный кадр размена, а его тактическое завершение.</div>
-        </div>
+<div class="engine-board-demo" data-demo="6"><h6>6. Размен и quiescence (поиск до спокойной позиции)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
         <div class="engine-example">
           <span class="example-tag">Контрольный тест · тактика</span>
           <h5>7. Учебная позиция: проверяем поиск вилки</h5>
-          <p>Это не «обучение движка на лету», а контрольная задача для проверки качества поиска. В позиции белые должны заметить ход Nd5+.</p>
-          <ol><li>Движок получает позицию с конём на c3.</li><li>Он должен рассмотреть прыжок на d5.</li><li>После Nd5+ конь одновременно шахует короля e7 и атакует ладью c7.</li><li>Результат можно сравнить между версиями: лучший ход, оценку, глубину и число узлов.</li></ol>
-          <p>Если новая версия перестаёт находить эту вилку, это признак возможной регрессии. Один пример не доказывает силу движка, но помогает поймать конкретную ошибку.</p>
-        </div>
+          <p>Это контрольная задача: после Nd5+ конь шахует короля e7 и одновременно атакует ладью c7. Поиск должен увидеть обе угрозы.</p>
+          
+          
+<div class="engine-board-demo" data-demo="7"><h6>7. Учебная позиция: проверка вилки</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>        </div>
       </div>
-      <div class="engine-note"><b>Главная мысль:</b> Weytzeug не ищет «самый красивый ход». Он сравнивает продолжения, проверяет ответы соперника и старается выбрать позицию, которая останется выгодной после тактических возражений.</div>
+      
     </article>
-      <div class="engine-board-lab" aria-label="Интерактивные доски к семи примерам">
-        <div class="engine-board-head"><b>Интерактивные позиции</b><span>Переключай этапы партии кнопками под доской. Нажатие на клетку показывает фигуру и координату.</span></div>
-        <div class="engine-board-grid">
-          <div class="engine-board-demo" data-demo="1"><h6>1. Материальный баланс</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="2"><h6>2. Итальянская партия</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="3"><h6>3. Конь на форпосте</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="4"><h6>4. Тактическая вилка</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="5"><h6>5. Отсечение ветви (alpha-beta)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="6"><h6>6. Размен и quiescence (поиск до спокойной позиции)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="7"><h6>7. Учебная позиция: проверка вилки</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-        </div>
-      </div>
+      
   <div class="concept-heading">
     <div><div class="kicker">Шахматная база</div><h3>Шахматные понятия и игровые стили</h3></div>
     <p>Каждый пример можно переключить между исходной позицией и ключевым моментом. Нажми на клетку, чтобы увидеть её координату и фигуру.</p>
@@ -1059,26 +1048,10 @@ button,.engine-demo-controls button{touch-action:manipulation}
   <div class="chart-note human-engine">
     <h3>Человек и шахматный движок: два разных способа думать</h3>
     <p>Человек обычно распознаёт знакомые схемы, выбирает несколько перспективных ходов и глубже просчитывает самые важные варианты.</p>
-    <div class="table-scroll"><table class="comparison-table">
-      <thead><tr><th>Критерий</th><th>Человек</th><th>Weytzeug / шахматный движок</th></tr></thead>
-      <tbody>
-        <tr><th>NPS · узлы в секунду</th><td>Не применяется напрямую: человек не перебирает машинные узлы. Он рассматривает несколько кандидатов и отдельные варианты.</td><td><strong>16 387 узлов/с</strong> в быстром бенчмарке Weytzeug 0.82.1 от 26.12.2026. Показатель зависит от позиции и режима.</td></tr>
-        <tr><th>Глубина расчёта</th><td>Часто 2–5 полуходов в обычной позиции; в форсированной тактике сильный игрок может просчитать заметно дальше. Это не жёсткий предел.</td><td>Измеряется в полуходах (ply). В указанном тесте глубина 4 достигнута в 3 из 8 позиций. Вынужденные линии и тихие позиции дают разную глубину.</td></tr>
-        <tr><th>Время на ход</th><td>От секунд в блице до минут в классической партии. Время ограничивают часы, усталость и сложность позиции.</td><td>Работает в заданном временном или узловом лимите: от долей секунды до нескольких секунд и дольше в анализе.</td></tr>
-        <tr><th>Количество кандидатов</th><td>Обычно сознательно сравнивает несколько ходов, часто 2–5 наиболее понятных.</td><td>Генерирует легальные ходы и исследует множество ответвлений; число узлов может достигать десятков тысяч за секунды.</td></tr>
-        <tr><th>Оценка позиции</th><td>Использует планы, опыт, интуицию, типовые позиции, безопасность короля и практические шансы.</td><td>Считает численную оценку: материал, активность фигур, короля, пешечную структуру, центр и другие заложенные факторы.</td></tr>
-        <tr><th>Память и обучение</th><td>Может помнить партии, идеи дебютов и собственные ошибки, но память не всегда точна.</td><td>Использует таблицы поиска, дебютные знания и заложенные правила. Сам по себе обычный поиск не означает, что движок обучается как нейросеть.</td></tr>
-        <tr><th>Ошибки</th><td>Может зевнуть из-за невнимательности, эмоций, усталости или нехватки времени.</td><td>Может ошибаться из-за ограниченной глубины, неточной оценки, багов или слишком малого лимита поиска.</td></tr>
-        <tr><th>Последовательность</th><td>Качество игры меняется в зависимости от концентрации и состояния игрока.</td><td>При одинаковой версии, настройках и лимитах обычно воспроизводит близкий результат; случайность возможна, если она заложена.</td></tr>
-      </tbody>
-    </table></div>
+    
     <p class="comparison-foot"><strong>Важно:</strong> NPS человека нельзя честно записать как «0» и сравнить с движком. Это разные способы решения задачи. NPS показывает скорость машинного перебора, а не силу игры сам по себе.</p>
   </div>
-  <div class="chart-note glossary-note">
-    <h3>Два важных термина</h3>
-    <p>NPS (Nodes Per Second) — количество узлов дерева поиска, которые движок обработал за одну секунду. Узел — рассмотренная позиция в дереве вариантов.</p>
-    <p>Регрессия — ухудшение уже работавшей функции или результата после изменения программы. Например, если после оптимизации Weytzeug стал быстрее, но начал пропускать тактические удары, это регрессия качества игры.</p>
-  </div>
+  
   <div class="chart-gallery">
     <h3>Матчи и обучение: статистика за всю историю</h3>
     <p class="chart-foot">Каждая точка — отдельная календарная дата с 11 по 27 декабря 2026 года. На оси подписаны все 17 дней. Значение — накопительный итог на конец соответствующего дня; до начала сбора данных — 0.</p>
@@ -1102,11 +1075,11 @@ button,.engine-demo-controls button{touch-action:manipulation}
         <small>Накопительный итог по ежедневным отчётам GitHub · 11–27 декабря</small>
         <svg class="history-chart" viewBox="0 0 760 215" role="img" aria-label="Ежедневное накопительное число проверенных позиций Learning Core"><g><line class="gridline" x1="50" y1="178.0" x2="730" y2="178.0"/><text class="axis-label" x="6" y="182.0">0</text></g><g><line class="gridline" x1="50" y1="139.8" x2="730" y2="139.8"/><text class="axis-label" x="6" y="143.8">1500</text></g><g><line class="gridline" x1="50" y1="101.5" x2="730" y2="101.5"/><text class="axis-label" x="6" y="105.5">3000</text></g><g><line class="gridline" x1="50" y1="63.3" x2="730" y2="63.3"/><text class="axis-label" x="6" y="67.3">4500</text></g><g><line class="gridline" x1="50" y1="25.0" x2="730" y2="25.0"/><text class="axis-label" x="6" y="29.0">6000</text></g><path class="history-line" d="M50.0,174.8 L92.5,160.9 L135.0,140.5 L177.5,130.7 L220.0,120.9 L262.5,112.0 L305.0,101.3 L347.5,91.6 L390.0,81.8 L432.5,72.0 L475.0,62.2 L517.5,54.0 L560.0,50.8 L602.5,48.3 L645.0,45.0 L687.5,41.0 L730.0,39.3"/><circle class="history-dot" cx="50.0" cy="174.8" r="4"><title>11 декабря: 126</title></circle><circle class="history-dot" cx="92.5" cy="160.9" r="4"><title>12 декабря: 670</title></circle><circle class="history-dot" cx="135.0" cy="140.5" r="4"><title>13 декабря: 1 470</title></circle><circle class="history-dot" cx="177.5" cy="130.7" r="4"><title>14 декабря: 1 854</title></circle><circle class="history-dot" cx="220.0" cy="120.9" r="4"><title>15 декабря: 2 238</title></circle><circle class="history-dot" cx="262.5" cy="112.0" r="4"><title>16 декабря: 2 590</title></circle><circle class="history-dot" cx="305.0" cy="101.3" r="4"><title>17 декабря: 3 006</title></circle><circle class="history-dot" cx="347.5" cy="91.6" r="4"><title>18 декабря: 3 390</title></circle><circle class="history-dot" cx="390.0" cy="81.8" r="4"><title>19 декабря: 3 774</title></circle><circle class="history-dot" cx="432.5" cy="72.0" r="4"><title>20 декабря: 4 158</title></circle><circle class="history-dot" cx="475.0" cy="62.2" r="4"><title>21 декабря: 4 542</title></circle><circle class="history-dot" cx="517.5" cy="54.0" r="4"><title>22 декабря: 4 862</title></circle><circle class="history-dot" cx="560.0" cy="50.8" r="4"><title>23 декабря: 4 990</title></circle><circle class="history-dot" cx="602.5" cy="48.3" r="4"><title>24 декабря: 5 086</title></circle><circle class="history-dot" cx="645.0" cy="45.0" r="4"><title>25 декабря: 5 214</title></circle><circle class="history-dot" cx="687.5" cy="41.0" r="4"><title>26 декабря: 5 374</title></circle><circle class="history-dot" cx="730.0" cy="39.3" r="4"><title>27 декабря: 5 438</title></circle><text class="tick-label" x="50.0" y="198">11</text><text class="tick-label" x="92.5" y="198">12</text><text class="tick-label" x="135.0" y="198">13</text><text class="tick-label" x="177.5" y="198">14</text><text class="tick-label" x="220.0" y="198">15</text><text class="tick-label" x="262.5" y="198">16</text><text class="tick-label" x="305.0" y="198">17</text><text class="tick-label" x="347.5" y="198">18</text><text class="tick-label" x="390.0" y="198">19</text><text class="tick-label" x="432.5" y="198">20</text><text class="tick-label" x="475.0" y="198">21</text><text class="tick-label" x="517.5" y="198">22</text><text class="tick-label" x="560.0" y="198">23</text><text class="tick-label" x="602.5" y="198">24</text><text class="tick-label" x="645.0" y="198">25</text><text class="tick-label" x="687.5" y="198">26</text><text class="tick-label" x="730.0" y="198">27</text><text class="axis-label" x="390" y="213" text-anchor="middle">Декабрь 2026 · каждая точка = один день</text></svg>
         <div class="chart-highlight">5 438 <small>позиций проверено к 27 декабря</small></div>
-        <div class="history-summary"><span>Записано: <b>7 092</b></span><span>В проверке: <b>1 000</b> в текущей памяти</span><span>Сформировано упражнений: <b>200</b></span></div>
+        
         <p class="chart-foot">Это автоматически проверенные движком позиции, а не количество задач, решённых пользователем.</p>
       </article>
     </div>
-    <div class="chart-data-note"><b>О решённых задачах:</b> GitHub-отчёты показывают 200 сформированных тактических упражнений, но не сохраняют события решения пользователем. Поэтому этот показатель нельзя честно построить. Вместо него показана доступная историческая метрика — проверенные позиции Learning Core.</div>
+    
   </div>
   <p class="muted">Источники: <a href="https://github.com/Arsenal-eng/WannaChess/blob/main/engine/training/stockfish-match-history.json" target="_blank" rel="noopener">история матчей WGE vs Stockfish</a> · <a href="https://github.com/Arsenal-eng/WannaChess/blob/main/engine/training/latest-report.json" target="_blank" rel="noopener">отчёты Learning Core</a> · <a href="https://github.com/Arsenal-eng/WannaChess/blob/main/engine/training/autonomous-state.json" target="_blank" rel="noopener">автономная самоигра</a> · облачная база Learning Center, снимок 27.12.2026.</p>
 </section>
@@ -1115,14 +1088,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
   <div class="kicker">Результат исследования</div><h2>Вывод</h2>
   <div class="flow">
     <div class="node"><b>Платформа</b><small>WannaChess</small></div><div class="arrow">+</div>
-    <div class="node"><b>Движок</b><small>Weytzeug</small></div><div class="arrow">+</div>
-    <div class="node"><b>Совместная разработка</b><small>Человек и ИИ</small></div>
-  </div>
-  <p style="margin-top:18px">Цель проекта достигнута: создана веб-платформа WannaChess с несколькими шахматными режимами, анализом партий и возможностью играть против собственного движка Weytzeug.</p>
-  <p>В ходе разработки выяснилось, что ИИ действительно помогает быстрее писать код, проектировать функции и находить ошибки.</p>
-  <p><b>Гипотеза подтвердилась:</b> ИИ может быть эффективным помощником при создании сложного программного продукта, но не заменяет человеческое планирование, тестирование и контроль качества.</p>
-  <p>Практическая ценность работы — готовая платформа, на которой можно играть в шахматы, изучать варианты, анализировать позиции и экспериментировать с собственным движком.</p>
-</section>
+<p style="margin-top:18px">Создана платформа WannaChess с шахматными режимами, анализом партий и собственным движком Weytzeug.</p><p><b>Гипотеза подтвердилась:</b> ИИ ускоряет разработку, но результат требует проверки человеком.</p></section>
 
 <section id="sources">
   <div class="kicker">Материалы</div><h2>Источники</h2>
@@ -1799,7 +1765,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
  const demo={
  "1":["3qk3/8/8/8/8/8/8/3RK2R","3k4/8/8/8/8/8/8/4K2R"],
  "2":["rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R"],
- "3":["4k3/pp3ppp/8/8/4P3/8/PP3PPP/2N1K3","4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3"],
+ "3":["4k3/pp3ppp/8/8/4P3/8/PP3PPP/2N1K3","4k3/pp3ppp/8/8/4P3/3N4/PP3PPP/4K3","4k3/pp3ppp/8/8/4PN2/8/PP3PPP/4K3","4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3"],
  "4":["r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R","r1bqkb1r/pppp1Np1/2n2n1p/4p3/2B1P3/8/PPPP1PPP/RNBQK2R"],
  "5":["4k3/8/8/8/8/8/8/4K2R","4k3/8/8/8/8/8/8/4K2R"],
  "6":["4k3/8/2b5/3p4/4P3/8/8/4K3","4k3/8/2b5/3P4/8/8/8/4K3"],
@@ -1841,7 +1807,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
   draw.addEventListener("pointerdown",e=>{if(!toggle.checked)return;e.preventDefault();drawing=true;const p=pt(e);path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","M"+p.x+" "+p.y);draw.appendChild(path);draw.setPointerCapture(e.pointerId);});
   draw.addEventListener("pointermove",e=>{if(!drawing||!path)return;const p=pt(e);path.setAttribute("d",path.getAttribute("d")+" L"+p.x+" "+p.y);});
   draw.addEventListener("pointerup",()=>{drawing=false;path=null;});draw.addEventListener("pointercancel",()=>{drawing=false;path=null;});
-  if(isDemo){card.querySelectorAll("[data-step]").forEach(btn=>btn.addEventListener("click",()=>{stage=Math.max(0,Math.min(demo[card.dataset.demo].length-1,stage+Number(btn.dataset.step)));load(baseFen());const cap=card.querySelector(".engine-demo-caption");if(cap){const dataText={1:["Белая ладья d1 атакует чёрного ферзя d8. Сравним их стоимость: ферзь — около 900 cp, ладья — около 500 cp.","После Rxd8+ Kxd8 белые отдали ладью за ферзя. Это выигрыш примерно 400 cp."],2:["После 1.e4 e5: пешки заняли центр, теперь белые начинают развитие.","После 2.Nf3 Nc6: белый конь атакует e5, а чёрный конь развился на c6.","После 3.Bc4: белый слон переместился с f1 на c4 и нацелен на f7."],3:["Исходная позиция: белый конь уже стоит на c3, а пешка e4 контролирует поле d5.","Конь c3 переходит на d5. Пешка e4 поддерживает его, а отсутствие пешек, способных прогнать коня, делает поле устойчивым форпостом."],4:["После 4...h6?? чёрные пытаются прогнать коня с g5. Теперь белые находят тактический ответ.","5.Nxf7! Конь с f7 нападает на ферзя d8 и ладью h8. Слон c4 защищает коня, поэтому король не может его забрать."],5:["Схема поиска: ход A получил +0,8. Это граница alpha — лучший уже найденный результат.","В ветви B ответ соперника ограничивает оценку значением +0,2. Так как beta ≤ alpha, остаток ветви можно отсечь: он не улучшит выбор."],6:["Чёрная пешка d5 защищена слоном c6. После exd5 чёрные могут ответить Bxd5.","Quiescence Search продолжает расчёт тактических взятий, чтобы движок не остановился на промежуточной выгоде белых."],7:["Белые ходят. Конь c3 может пойти на d5 с шахом королю e7 и одновременно напасть на ладью c7.","После Nd5+ возникла вилка: король под шахом, ладья c7 атакована. Проверяем, замечает ли поиск обе угрозы и правильно ли оценивает ответ чёрных."]};cap.textContent=dataText[card.dataset.demo][stage]+" (Этап "+(stage+1)+" из "+demo[card.dataset.demo].length+")";}card.querySelectorAll("[data-step]").forEach(b=>b.disabled=(b.dataset.step==="-1"?stage===0:stage===demo[card.dataset.demo].length-1));}));}
+  if(isDemo){card.querySelectorAll("[data-step]").forEach(btn=>btn.addEventListener("click",()=>{stage=Math.max(0,Math.min(demo[card.dataset.demo].length-1,stage+Number(btn.dataset.step)));load(baseFen());const cap=card.querySelector(".engine-demo-caption");if(cap){const dataText={1:["Белая ладья d1 атакует чёрного ферзя d8. Сравним их стоимость: ферзь — около 900 cp, ладья — около 500 cp.","После Rxd8+ Kxd8 белые отдали ладью за ферзя. Это выигрыш примерно 400 cp."],2:["После 1.e4 e5: пешки заняли центр, теперь белые начинают развитие.","После 2.Nf3 Nc6: белый конь атакует e5, а чёрный конь развился на c6.","После 3.Bc4: белый слон переместился с f1 на c4 и нацелен на f7."],3:["Исходная позиция: белый конь стоит на c1, пешка e4 контролирует центр.","Конь переходит с c1 на d3.","Затем конь идёт на f4.","Конь достигает d5. Пешка e4 поддерживает его, а пешки соперника не могут прогнать его с форпоста."],4:["После 4...h6?? чёрные пытаются прогнать коня с g5. Теперь белые находят тактический ответ.","5.Nxf7! Конь с f7 нападает на ферзя d8 и ладью h8. Слон c4 защищает коня, поэтому король не может его забрать."],5:["Схема поиска: ход A получил +0,8. Это граница alpha — лучший уже найденный результат.","В ветви B ответ соперника ограничивает оценку значением +0,2. Так как beta ≤ alpha, остаток ветви можно отсечь: он не улучшит выбор."],6:["Чёрная пешка d5 защищена слоном c6. После exd5 чёрные могут ответить Bxd5.","Quiescence Search продолжает расчёт тактических взятий, чтобы движок не остановился на промежуточной выгоде белых."],7:["Белые ходят. Конь c3 может пойти на d5 с шахом королю e7 и одновременно напасть на ладью c7.","После Nd5+ возникла вилка: король под шахом, ладья c7 атакована. Проверяем, замечает ли поиск обе угрозы и правильно ли оценивает ответ чёрных."]};cap.textContent=dataText[card.dataset.demo][stage]+" (Этап "+(stage+1)+" из "+demo[card.dataset.demo].length+")";}card.querySelectorAll("[data-step]").forEach(b=>b.disabled=(b.dataset.step==="-1"?stage===0:stage===demo[card.dataset.demo].length-1));}));}
   if(isConcept){card.querySelectorAll(".concept-state").forEach(btn=>btn.addEventListener("click",()=>{stage=btn.dataset.state==="before"?0:1;load(baseFen());}));}
   if(isTactic){card.querySelectorAll(".tactic-choices button[data-position]").forEach(btn=>btn.addEventListener("click",()=>{load(btn.dataset.position);const result=card.querySelector(".tactic-result");if(result)result.innerHTML="<b>"+btn.dataset.grade+"</b><span>"+btn.dataset.note+"</span>";}));const oldReset=card.querySelector(".tactic-reset");if(oldReset)oldReset.addEventListener("click",()=>load(baseFen()));}
   load(baseFen());
